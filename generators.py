@@ -8,4 +8,3 @@ def generate_user_data():
         "name": faker.first_name(),
         "password": faker.password(length=10)
     }
-
