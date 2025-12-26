@@ -5,7 +5,7 @@ from helper import get_access_token
 
 class TestUserCreate:
 
-    def test_create_unicue_user(self):
+    def test_create_unique_user(self):
         user_data = generate_user_data()
 
         response = Apimethods().register_user(user_data)

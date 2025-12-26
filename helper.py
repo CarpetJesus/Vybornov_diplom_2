@@ -7,3 +7,8 @@ def get_access_token(user_data):
     }
     response = Apimethods.login_user(login_data)
     return response.json().get("accessToken")
+
+def get_ingredinets_list():
+    response = Apimethods.get_ingredients()
+    return response.json()['data']
+
