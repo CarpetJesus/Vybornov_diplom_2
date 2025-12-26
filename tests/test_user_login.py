@@ -11,16 +11,14 @@ class TestUserLogin:
             login_data = create_user[0]
 
         with allure.step("Выполнить логин пользователя"):
-            response_login = Apimethods.login_user(
-                {
-                    "email": login_data["email"],
-                    "password": login_data["password"]
-                }
-            )
+            response_login = Apimethods.login_user({
+                "email": login_data["email"],
+                "password": login_data["password"]
+            })
 
         with allure.step("Проверить статус код и успешность логина"):
-        assert response_login.status_code == 200
-        assert response_login.json()["success"] is True
+            assert response_login.status_code == 200
+            assert response_login.json()["success"] is True
 
     @allure.title("Логин с некорректным email или паролем — ошибка")
     @pytest.mark.parametrize("payload", login_invalid_data)
