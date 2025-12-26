@@ -8,7 +8,7 @@ class TestUserCreate:
     def test_create_unique_user(self):
         user_data = generate_user_data()
 
-        response = Apimethods().register_user(user_data)
+        response = Apimethods.register_user(user_data)
 
         assert response.status_code == 200
         assert response.json()['success'] is True

@@ -8,7 +8,12 @@ class TestUserLogin:
     def test_existing_user_login(self, create_user):
         login_data = create_user[0]
 
-        response_login = Apimethods.login_user(login_data)
+        response_login = Apimethods.login_user(
+            {
+                "email": login_data["email"],
+                "password": login_data["password"]
+            }
+        )
 
         assert response_login.status_code == 200
         assert response_login.json()["success"] is True

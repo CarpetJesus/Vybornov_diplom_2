@@ -1,7 +1,6 @@
 import allure
 from api_methods.api_static_methods import Apimethods
-from helper import get_access_token, get_ingredinets_list
-from generators import generate_user_data
+from helper import get_ingredinets_list
 
 class TestCreateOrder:
     def test_create_order_with_auth(self, create_user):
